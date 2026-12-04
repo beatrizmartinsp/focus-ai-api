@@ -22,6 +22,22 @@ fastapi dev app/main.py
 
 Docs interativas: http://localhost:8000/docs
 
+## Assistente IA (chat)
+
+Assistente com Claude (via OpenRouter) que conversa com o utilizador e consulta as tarefas e o clima.
+Precisa de `OPENROUTER_API_KEY` no `.env` (e `OPENWEATHER_API_KEY` para o clima).
+
+| Método | Rota | O quê |
+|---|---|---|
+| POST | `/chat/sessions` | Cria uma sessão (`{"title": "opcional"}`) |
+| GET | `/chat/sessions` | Lista sessões |
+| GET | `/chat/sessions/{id}/messages` | Histórico visível da sessão |
+| POST | `/chat/sessions/{id}/messages` | Envia `{"content": "..."}` e devolve `{"reply": "..."}` |
+| DELETE | `/chat/sessions/{id}` | Apaga a sessão |
+
+O histórico completo (incluindo chamadas a ferramentas) fica nas tabelas `chat_session` / `chat_message`.
+O assistente só **lê** tarefas; ferramentas em `app/services/assistant.py`.
+
 ## Estrutura
 
 ```

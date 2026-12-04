@@ -3,4 +3,4 @@ sqlmodel>=0.0.22
 pymysql>=1.1
 cryptography>=43
 pydantic-settings>=2.6
-httpx>=0.30 
+httpx>=0.30
