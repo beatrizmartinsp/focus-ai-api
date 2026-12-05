@@ -51,8 +51,9 @@ def _fn(name: str, description: str, properties: dict, required: list[str]) -> d
 TOOLS: list[dict[str, Any]] = [
     _fn(
         "list_tasks",
-        "Lista as tarefas do utilizador com id, título, descrição, estado (done) e data "
-        "de criação. Usa para responder a perguntas sobre o que há para fazer.",
+        "Lista as tarefas do utilizador pela ordem definida na app (order_id, 1 = primeira), "
+        "com id, título, descrição, estado (done), se é importante (important) e data de "
+        "criação. Usa para responder a perguntas sobre o que há para fazer.",
         {
             "status": {
                 "type": "string",
@@ -92,6 +93,8 @@ def _task_to_dict(task: Task) -> dict[str, Any]:
         "title": task.title,
         "description": task.description,
         "done": task.done,
+        "important": task.important,
+        "order_id": task.order_id,
         "created_at": task.created_at.isoformat(),
     }
 
@@ -101,7 +104,7 @@ async def _run_tool(name: str, args: dict[str, Any], db: Session) -> str:
     para o modelo poder explicá-los ao utilizador)."""
     try:
         if name == "list_tasks":
-            query = select(Task).order_by(Task.created_at)
+            query = select(Task).order_by(Task.order_id)
             status = args.get("status", "all")
             if status == "pending":
                 query = query.where(Task.done == False)  # noqa: E712

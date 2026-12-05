@@ -14,7 +14,7 @@ class Task(TaskBase, table=True):
     id: int | None = Field(default=None, primary_key=True)
     order_id: int = Field(default=0, index=True)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-   
+
 
 class TaskCreate(TaskBase):
     pass

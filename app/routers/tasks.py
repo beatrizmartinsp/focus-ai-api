@@ -21,12 +21,18 @@ def create_task(data: TaskCreate, session: SessionDep):
 @router.get("", response_model=list[TaskRead])
 def list_tasks(
     session: SessionDep,
+    important: bool | None = None,
+    done: bool | None = None,
     offset: int = 0,
     limit: int = Query(default=50, le=100),
 ):
-    # A lista sai em ordem de prioridade
-    query = select(Task).order_by(Task.order_id).offset(offset).limit(limit)
-    return session.exec(query).all()
+    # A lista sai em ordem de prioridade; os filtros mantêm essa ordem
+    query = select(Task).order_by(Task.order_id)
+    if important is not None:
+        query = query.where(Task.important == important)
+    if done is not None:
+        query = query.where(Task.done == done)
+    return session.exec(query.offset(offset).limit(limit)).all()
 
 
 @router.get("/{task_id}", response_model=TaskRead)
