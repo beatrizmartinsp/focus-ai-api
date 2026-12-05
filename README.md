@@ -56,3 +56,6 @@ app/
 3. Cria o router em `app/routers/` e regista-o em `app/main.py`.
 
 > As tabelas são criadas automaticamente no arranque. Para alterar tabelas já existentes, adiciona o Alembic para gerir migrações.
+>
+> **Base de dados criada antes de `important`/`order_id` nas tarefas?** Corre uma vez:
+> `python -m scripts.migrate_task_order`
